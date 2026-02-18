@@ -17,24 +17,24 @@ public class AppConfig {
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
-
-
-    UserDetailsService userDetailsService() {
-        UserDetails admin = User.withUsername("admin")
-                .password(passwordEncoder().encode("pass"))
-                .roles("ADMIN")
-                .build();
-
-        UserDetails superAdmin = User.withUsername("superadmin")
-                .password(passwordEncoder().encode("pass"))
-                .roles("SUPER_ADMIN")
-                .build();
-
-        UserDetails patient = User.withUsername("patient")
-                .password(passwordEncoder().encode("pass"))
-                .roles("PATIENT")
-                .build();
-
-        return new InMemoryUserDetailsManager(admin, superAdmin, patient);
-    }
+//
+//
+//    UserDetailsService userDetailsService() {
+//        UserDetails admin = User.withUsername("admin")
+//                .password(passwordEncoder().encode("pass"))
+//                .roles("ADMIN")
+//                .build();
+//
+//        UserDetails superAdmin = User.withUsername("superadmin")
+//                .password(passwordEncoder().encode("pass"))
+//                .roles("SUPER_ADMIN")
+//                .build();
+//
+//        UserDetails patient = User.withUsername("patient")
+//                .password(passwordEncoder().encode("pass"))
+//                .roles("PATIENT")
+//                .build();
+//
+//        return new InMemoryUserDetailsManager(admin, superAdmin, patient);
+//    }
 }

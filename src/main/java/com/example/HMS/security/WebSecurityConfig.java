@@ -32,7 +32,7 @@ public class WebSecurityConfig {
                         SessionCreationPolicy.STATELESS
                 ))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/**","/api/insurances/**","/api/patients/**").permitAll()
+                        .requestMatchers("/auth/**","/api/insurances/**").permitAll()
                         .requestMatchers("/public/**").permitAll()
 
                         .requestMatchers(HttpMethod.POST, "/api/admins/**")

@@ -13,7 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
 
-@Component
+@Component // create bean
 public class AuthUtil {
 
     @Value("${jwt.secretKey}")
@@ -28,17 +28,23 @@ public class AuthUtil {
                 .subject(user.getUsername())
                 .claim("userId", user.getId().toString())
                 .issuedAt(new Date())
-                .expiration(new Date(System.currentTimeMillis() + 1000*60*10))
+                .expiration(new Date(System.currentTimeMillis() + 1000*60*10))// expire in 10 mins(1000 ms,60 sec,10 min)
                 .signWith(getSecretKey())
-                .compact();
+                .compact();// final generate jwt string
     }
 
+    // username extract method
     public String getUsernameFromToken(String token) {
         Claims claims =  Jwts.parser()
-                .verifyWith(getSecretKey())
+                .verifyWith(getSecretKey())// verify signature
                 .build()
-                .parseSignedClaims(token)
+                .parseSignedClaims(token) // token decode
                 .getPayload();
-        return claims.getSubject();
+        return claims.getSubject();// return username
     }
 }
+
+
+// jwt flow :
+// user login -> AuthenticationManager verify -> AuthUtil generate token ->
+// frontend receives token -> frontend sends token in header -> jwt filter validate -> username extract -> access granted

@@ -24,7 +24,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     private final UserRepository userRepository;
     private final AuthUtil authUtil;
 
-    private final HandlerExceptionResolver handlerExceptionResolver;
+    private final HandlerExceptionResolver handlerExceptionResolver;// if exception occur than give proper response
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
@@ -37,17 +37,25 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 return;
             }
 
-            String token = requestTokenHeader.substring(7).trim();
+            // extract token
+            String token = requestTokenHeader.substring(7).trim(); //  "Bearer " = 7 characters
             if (token.isEmpty()) {
                 filterChain.doFilter(request, response);
                 return;
             }
+            // username extract
             String username = authUtil.getUsernameFromToken(token);
+            // token verify -> check signature -> check expiry -> then met username
 
+
+            // check authentication
             if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                 User user = userRepository.findByUsername(username).orElseThrow();
-                UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
+                UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken =
+                        new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
+                // ^ 3 parameters : principal->user, credentials->null, authorities->ROL_PATIENT etc.
 
+                // user authenticated
                 SecurityContextHolder.getContext().setAuthentication(usernamePasswordAuthenticationToken);
             }
             filterChain.doFilter(request, response);
@@ -57,3 +65,6 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         }
     }
 }
+
+// OncePerRequestFilter -> ensure filter runs only once per request
+// SecurityContextHolder -> current logged-in user holder in spring

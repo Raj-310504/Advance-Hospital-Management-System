@@ -18,18 +18,20 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class AuthService {
 
-    private final AuthenticationManager authenticationManager;
-    private final AuthUtil authUtil;
-    private final UserRepository userRepository;
+    private final AuthenticationManager authenticationManager;// check username+password
+    private final AuthUtil authUtil;// generate jwt
+    private final UserRepository userRepository;// call db
     private final PasswordEncoder passwordEncoder;
     private static final Set<String> ALLOWED_SIGNUP_ROLES = Set.of("PATIENT", "DOCTOR");
 
     public LoginResponseDTO login(LoginRequestDTO loginRequestDTO) {
         Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(loginRequestDTO.getUsername(), loginRequestDTO.getPassword())
+                new UsernamePasswordAuthenticationToken(
+                        loginRequestDTO.getUsername(),
+                        loginRequestDTO.getPassword())
         );
 
-        User user  = (User) authentication.getPrincipal();
+        User user  = (User) authentication.getPrincipal(); //principal = logged in user
 
         String token = authUtil.generateAccessToken(user);
 
